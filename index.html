@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Aura Square Events – Premium Kids Birthday Decorations</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --navy2: #0F1E35;
+    --yellow: #FFD700;
+    --yellow2: #FFC200;
+    --white: #FFFFFF;
+    --soft: #E8F4FF;
+    --star: rgba(255,215,0,0.15);
+    --pink: #FF6B9D;
+    --blue: #4FC3F7;
+    --green: #25D366;
+  }
+
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Nunito', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* STARS BG */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 10%, rgba(255,215,0,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 65%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 25%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 80% 55%, rgba(255,215,0,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 75%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 35% 55%, rgba(255,215,0,0.3) 0%, transparent 100%);
+    pointer-events: none; z-index: 0;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 12px 5%;
+    background: rgba(10,22,40,0.95);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,215,0,0.15);
+  }
+  .nav-logo {
+    display:flex; align-items:center; gap:0.5rem; text-decoration:none;
+  }
+  .nav-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--yellow), var(--yellow2));
+    border-radius: 8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .nav-logo-text {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(0.85rem, 2.5vw, 1.05rem);
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .nav-logo-text span { color: var(--yellow); }
+
+  .nav-links { display:flex; gap:1.8rem; list-style:none; }
+  .nav-links a {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: rgba(255,255,255,0.75);
+    text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-book {
+    background: linear-gradient(135deg, var(--yellow2), var(--yellow)) !important;
+    color: var(--navy) !important; padding: 7px 18px; border-radius: 20px;
+    font-weight: 900 !important;
+  }
+
+  .hamburger {
+    display:none; flex-direction:column; gap:5px;
+    cursor:pointer; background:none; border:none; padding:4px;
+  }
+  .hamburger span { display:block; width:24px; height:2px; background:var(--yellow); transition:all 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+  .hamburger.open span:nth-child(2) { opacity:0; }
+  .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+  .mobile-menu {
+    display:none; position:fixed; inset:0;
+    background: rgba(10,22,40,0.99); z-index:199;
+    flex-direction:column; align-items:center; justify-content:center; gap:2.5rem;
+  }
+  .mobile-menu.open { display:flex; }
+  .mobile-menu a {
+    font-family:'Fredoka One',cursive; font-size:1.4rem;
+    color:var(--white); text-decoration:none; transition:color 0.3s;
+  }
+  .mobile-menu a:hover { color:var(--yellow); }
+  .mobile-menu .mm-book {
+    background: linear-gradient(135deg, var(--yellow2), var(--yellow));
+    color: var(--navy) !important; padding: 12px 40px; border-radius: 30px;
+    font-size:1.1rem; font-weight:900;
+  }
+
+  /* HERO */
+  .hero {
+    position:relative; min-height:100svh;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; padding: 100px 5% 70px; overflow:hidden;
+  }
+
+  /* Animated balloons */
+  .balloon {
+    position:absolute; font-size:clamp(1.5rem, 4vw, 2.5rem);
+    opacity:0.18; animation: floatBalloon var(--dur,8s) var(--delay,0s) ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes floatBalloon {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50%       { transform: translateY(-25px) rotate(5deg); }
+  }
+
+  .hero-eyebrow {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.3);
+    border-radius:30px; padding:6px 18px;
+    font-size:clamp(0.62rem,2vw,0.72rem); font-weight:800; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--yellow);
+    margin-bottom:1.2rem; animation:fadeUp 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family:'Fredoka One',cursive;
+    font-size:clamp(2rem,9vw,5.5rem); line-height:1.05;
+    margin-bottom:0.6rem; animation:fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-title .hl { color:var(--yellow); }
+
+  .hero-sub {
+    font-size:clamp(0.9rem,3vw,1.2rem); color:rgba(255,255,255,0.72);
+    font-weight:400; max-width:500px; margin:0 auto 0.8rem;
+    animation:fadeUp 0.8s 0.28s ease both; line-height:1.7;
+  }
+
+  .hero-price-tag {
+    display:inline-block;
+    background: linear-gradient(135deg, var(--yellow2), var(--yellow));
+    color:var(--navy); font-family:'Fredoka One',cursive;
+    font-size:clamp(1rem,3.5vw,1.5rem); padding:8px 28px;
+    border-radius:30px; margin-bottom:2rem;
+    animation:fadeUp 0.8s 0.38s ease both;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.35);
+  }
+
+  .hero-actions {
+    display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap;
+    animation:fadeUp 0.8s 0.5s ease both;
+  }
+
+  .btn-yellow {
+    background: linear-gradient(135deg, var(--yellow2), var(--yellow));
+    color: var(--navy); padding: 13px 30px;
+    font-family:'Nunito',sans-serif; font-size:clamp(0.75rem,2.2vw,0.88rem);
+    font-weight:900; letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none; border:none; cursor:pointer;
+    border-radius:30px; transition:transform 0.3s, box-shadow 0.3s;
+    box-shadow:0 6px 24px rgba(255,215,0,0.3); display:inline-block;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-yellow:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(255,215,0,0.45); }
+  .btn-yellow:active { transform:scale(0.97); }
+
+  .btn-outline-w {
+    background:transparent; color:var(--white); padding:12px 30px;
+    font-family:'Nunito',sans-serif; font-size:clamp(0.75rem,2.2vw,0.88rem);
+    font-weight:800; letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none; border:2px solid rgba(255,255,255,0.35);
+    border-radius:30px; transition:all 0.3s; display:inline-block;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .btn-outline-w:hover { border-color:var(--yellow); color:var(--yellow); }
+
+  /* STATS */
+  .stats-band {
+    position:relative; z-index:1;
+    display:grid; grid-template-columns:repeat(4,1fr);
+    background:rgba(255,215,0,0.05);
+    border-top:1px solid rgba(255,215,0,0.15);
+    border-bottom:1px solid rgba(255,215,0,0.15);
+  }
+  .stat-item {
+    text-align:center; padding:clamp(1rem,4vw,1.8rem) 0.5rem;
+    border-right:1px solid rgba(255,215,0,0.1);
+  }
+  .stat-item:last-child { border-right:none; }
+  .stat-num {
+    font-family:'Fredoka One',cursive;
+    font-size:clamp(1.3rem,4.5vw,2.3rem); color:var(--yellow);
+    display:block; line-height:1; margin-bottom:0.3rem;
+  }
+  .stat-lbl {
+    font-size:clamp(0.52rem,1.5vw,0.66rem); font-weight:700;
+    letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.45);
+  }
+
+  /* SECTIONS */
+  section { position:relative; z-index:1; padding:clamp(50px,9vw,90px) 5%; }
+  .section-header { text-align:center; margin-bottom:clamp(2rem,5vw,3.5rem); }
+  .section-eyebrow {
+    font-size:0.62rem; font-weight:800; letter-spacing:0.3em; text-transform:uppercase;
+    color:var(--yellow); display:block; margin-bottom:0.5rem;
+  }
+  .section-title {
+    font-family:'Fredoka One',cursive;
+    font-size:clamp(1.5rem,5vw,3rem); line-height:1.15; margin-bottom:0.5rem;
+  }
+  .section-title .hl { color:var(--yellow); }
+  .section-sub {
+    font-size:clamp(0.85rem,2.5vw,1rem); color:rgba(255,255,255,0.55);
+    max-width:500px; margin:0 auto; line-height:1.7;
+  }
+
+  /* PACKAGE CARD */
+  .package-section { background: var(--navy2); }
+
+  .package-card {
+    max-width: 960px; margin: 0 auto;
+    background: linear-gradient(135deg, rgba(15,30,53,0.9), rgba(10,22,40,0.95));
+    border: 2px solid rgba(255,215,0,0.25);
+    border-radius: 20px; overflow:hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 40px rgba(255,215,0,0.06);
+  }
+
+  .pkg-header {
+    background: linear-gradient(135deg, var(--navy), #162240);
+    padding: clamp(1.5rem,4vw,2.5rem);
+    text-align:center;
+    border-bottom: 1px solid rgba(255,215,0,0.15);
+    position:relative; overflow:hidden;
+  }
+  .pkg-header::before {
+    content:'🎈🎉🎊';
+    position:absolute; top:10px; left:50%;
+    transform:translateX(-50%);
+    font-size:1.5rem; letter-spacing:1rem; opacity:0.2;
+    white-space:nowrap;
+  }
+  .pkg-badge {
+    display:inline-block; background:rgba(255,215,0,0.12);
+    border:1px solid rgba(255,215,0,0.3); border-radius:20px;
+    padding:4px 16px; font-size:0.65rem; font-weight:800;
+    letter-spacing:0.2em; text-transform:uppercase; color:var(--yellow);
+    margin-bottom:0.8rem;
+  }
+  .pkg-title {
+    font-family:'Fredoka One',cursive; font-size:clamp(1.3rem,4vw,2rem);
+    margin-bottom:0.5rem;
+  }
+  .pkg-price {
+    font-family:'Fredoka One',cursive; font-size:clamp(2rem,7vw,3.5rem);
+    color:var(--yellow); line-height:1;
+  }
+  .pkg-price-note {
+    font-size:0.8rem; color:rgba(255,255,255,0.5); font-weight:600; margin-top:0.3rem;
+  }
+
+  .pkg-includes {
+    padding: clamp(1.5rem,4vw,2.5rem);
+  }
+  .pkg-includes-title {
+    font-family:'Fredoka One',cursive; font-size:1rem; color:var(--yellow);
+    text-transform:uppercase; letter-spacing:0.1em; margin-bottom:1.2rem;
+    text-align:center;
+  }
+  .includes-grid {
+    display:grid; grid-template-columns:repeat(2,1fr); gap:0.6rem 1.5rem;
+  }
+  .include-item {
+    display:flex; align-items:center; gap:0.5rem;
+    font-size:clamp(0.78rem,2vw,0.9rem); font-weight:600; color:rgba(255,255,255,0.85);
+    padding:0.4rem 0; border-bottom:1px solid rgba(255,255,255,0.05);
+  }
+  .include-item .dot {
+    width:7px; height:7px; border-radius:50%;
+    background:var(--yellow); flex-shrink:0;
+  }
+
+  .pkg-cta {
+    padding: 0 clamp(1.5rem,4vw,2.5rem) clamp(1.5rem,4vw,2.5rem);
+    text-align:center;
+  }
+
+  /* THEMES */
+  .themes-section { background: var(--navy); }
+  .themes-grid {
+    display:grid; grid-template-columns:repeat(3,1fr);
+    gap:1rem; max-width:900px; margin:0 auto;
+  }
+  .theme-card {
+    background: rgba(15,30,53,0.7);
+    border:1px solid rgba(255,215,0,0.12);
+    border-radius:14px; padding:1.5rem 1rem;
+    text-align:center; cursor:pointer;
+    transition:all 0.35s; position:relative; overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .theme-card::before {
+    content:''; position:absolute; inset:0;
+    background: linear-gradient(135deg, rgba(255,215,0,0.06), transparent);
+    opacity:0; transition:opacity 0.35s;
+  }
+  .theme-card:hover, .theme-card:active {
+    border-color:rgba(255,215,0,0.4);
+    transform:translateY(-4px);
+    box-shadow:0 12px 35px rgba(0,0,0,0.4);
+  }
+  .theme-card:hover::before, .theme-card:active::before { opacity:1; }
+  .theme-emoji { font-size:clamp(1.8rem,5vw,2.5rem); display:block; margin-bottom:0.6rem; }
+  .theme-name {
+    font-family:'Fredoka One',cursive; font-size:clamp(0.85rem,2.3vw,1.05rem);
+    color:var(--white); margin-bottom:0.2rem;
+  }
+  .theme-tag {
+    font-size:0.62rem; font-weight:700; text-transform:uppercase;
+    letter-spacing:0.12em; color:var(--yellow); opacity:0.7;
+  }
+
+  /* ADD-ONS */
+  .addons-section { background:var(--navy2); }
+  .addons-grid {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1rem; max-width:1000px; margin:0 auto;
+  }
+  .addon-card {
+    background:rgba(10,22,40,0.8);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:14px; padding:1.3rem 1rem;
+    text-align:center; transition:all 0.3s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .addon-card:hover {
+    border-color:rgba(255,215,0,0.3);
+    transform:translateY(-3px);
+  }
+  .addon-emoji { font-size:clamp(1.5rem,4vw,2rem); display:block; margin-bottom:0.5rem; }
+  .addon-name {
+    font-size:clamp(0.72rem,1.8vw,0.82rem); font-weight:700;
+    color:rgba(255,255,255,0.85); line-height:1.3;
+  }
+
+  /* ENTRY SECTION */
+  .entry-section { background:var(--navy); }
+  .entry-grid {
+    display:grid; grid-template-columns:repeat(2,1fr);
+    gap:1rem; max-width:700px; margin:0 auto;
+  }
+  .entry-card {
+    background:rgba(15,30,53,0.8);
+    border:1px solid rgba(255,215,0,0.15);
+    border-radius:16px; padding:clamp(1.2rem,3vw,2rem);
+    text-align:center; transition:all 0.35s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .entry-card:hover { border-color:rgba(255,215,0,0.4); transform:translateY(-4px); }
+  .entry-card .e-icon { font-size:clamp(2rem,6vw,3rem); display:block; margin-bottom:0.7rem; }
+  .entry-card .e-name {
+    font-family:'Fredoka One',cursive; font-size:clamp(0.9rem,2.5vw,1.1rem); color:var(--yellow);
+  }
+  .entry-card .e-desc {
+    font-size:0.78rem; color:rgba(255,255,255,0.5); margin-top:0.3rem; line-height:1.5;
+  }
+
+  /* WHY US */
+  .why-section { background:var(--navy2); }
+  .why-grid {
+    display:grid; grid-template-columns:repeat(4,1fr);
+    gap:1.5rem; max-width:900px; margin:0 auto;
+  }
+  .why-item { text-align:center; }
+  .why-icon {
+    width:clamp(55px,10vw,70px); height:clamp(55px,10vw,70px);
+    background:rgba(255,215,0,0.08); border:1px solid rgba(255,215,0,0.2);
+    border-radius:16px; display:flex; align-items:center; justify-content:center;
+    font-size:clamp(1.4rem,3.5vw,1.8rem); margin:0 auto 0.9rem;
+    transition:all 0.3s;
+  }
+  .why-item:hover .why-icon { background:rgba(255,215,0,0.14); border-color:var(--yellow); }
+  .why-title {
+    font-family:'Fredoka One',cursive; font-size:clamp(0.9rem,2vw,1.05rem);
+    color:var(--white); margin-bottom:0.35rem;
+  }
+  .why-text {
+    font-size:clamp(0.72rem,1.7vw,0.82rem); color:rgba(255,255,255,0.48);
+    line-height:1.65; font-weight:400;
+  }
+
+  /* CONTACT */
+  .contact-section { background:var(--navy); text-align:center; }
+  .contact-card {
+    max-width:640px; margin:0 auto;
+    background: linear-gradient(135deg, rgba(15,30,53,0.95), rgba(10,22,40,0.95));
+    border:2px solid rgba(255,215,0,0.2); border-radius:24px;
+    padding:clamp(2rem,6vw,3.5rem) clamp(1.5rem,5vw,3.5rem);
+    position:relative; overflow:hidden;
+  }
+  .contact-card::before {
+    content:'🎂';
+    position:absolute; top:-20px; left:50%; transform:translateX(-50%);
+    font-size:5rem; opacity:0.04;
+  }
+  .contact-name {
+    font-family:'Fredoka One',cursive; font-size:clamp(1.3rem,4vw,2rem);
+    color:var(--yellow); margin-bottom:0.4rem;
+  }
+  .contact-tagline {
+    font-size:clamp(0.8rem,2.5vw,0.95rem); color:rgba(255,255,255,0.55);
+    margin-bottom:1.8rem; font-weight:400; line-height:1.6;
+  }
+  .contact-number {
+    font-family:'Fredoka One',cursive; font-size:clamp(1.5rem,6vw,2.2rem);
+    color:var(--white); display:block; text-decoration:none;
+    margin-bottom:0.3rem; transition:color 0.3s;
+  }
+  .contact-number:hover { color:var(--yellow); }
+  .contact-sub {
+    font-size:0.68rem; font-weight:800; letter-spacing:0.2em;
+    text-transform:uppercase; color:rgba(255,215,0,0.6);
+    display:block; margin-bottom:1.8rem;
+  }
+  .contact-btns { display:flex; gap:0.8rem; justify-content:center; flex-wrap:wrap; }
+
+  .whatsapp-btn {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:var(--green); color:white; padding:13px 28px;
+    text-decoration:none; font-family:'Nunito',sans-serif;
+    font-size:clamp(0.72rem,2vw,0.82rem); font-weight:900;
+    letter-spacing:0.06em; text-transform:uppercase;
+    border-radius:30px; transition:transform 0.3s, box-shadow 0.3s;
+    box-shadow:0 4px 20px rgba(37,211,102,0.3);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .whatsapp-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(37,211,102,0.45); }
+
+  .call-btn {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:transparent; color:var(--white); padding:12px 28px;
+    text-decoration:none; font-family:'Nunito',sans-serif;
+    font-size:clamp(0.72rem,2vw,0.82rem); font-weight:800;
+    letter-spacing:0.06em; text-transform:uppercase;
+    border:2px solid rgba(255,255,255,0.25); border-radius:30px; transition:all 0.3s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .call-btn:hover { border-color:var(--yellow); color:var(--yellow); }
+
+  .urgency-note {
+    margin-top:1.2rem;
+    font-size:0.72rem; color:rgba(255,255,255,0.4); font-weight:700;
+    text-transform:uppercase; letter-spacing:0.1em;
+  }
+  .urgency-note span { color:#FF6B6B; }
+
+  /* FOOTER */
+  footer {
+    background: rgba(8,16,30,1);
+    border-top:1px solid rgba(255,215,0,0.1);
+    text-align:center; padding:1.6rem 1rem;
+    position:relative; z-index:1;
+  }
+  footer p {
+    font-size:0.65rem; font-weight:700; letter-spacing:0.1em;
+    text-transform:uppercase; color:rgba(255,255,255,0.22); line-height:1.8;
+  }
+  footer span { color:var(--yellow); opacity:0.55; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(22px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .reveal { opacity:0; transform:translateY(28px); transition:opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* TABLET ≤ 900px */
+  @media (max-width:900px) {
+    .nav-links { display:none; }
+    .hamburger { display:flex; }
+    .stats-band { grid-template-columns:repeat(2,1fr); }
+    .stat-item:nth-child(2) { border-right:none; }
+    .stat-item:nth-child(3) { border-top:1px solid rgba(255,215,0,0.08); }
+    .stat-item:nth-child(4) { border-top:1px solid rgba(255,215,0,0.08); border-right:none; }
+    .themes-grid { grid-template-columns:repeat(3,1fr); }
+    .addons-grid { grid-template-columns:repeat(3,1fr); }
+    .why-grid { grid-template-columns:repeat(2,1fr); gap:2rem; }
+    .includes-grid { grid-template-columns:1fr; }
+  }
+
+  /* MOBILE ≤ 600px */
+  @media (max-width:600px) {
+    section { padding:45px 4%; }
+    .hero { padding:82px 5% 50px; }
+    .themes-grid { grid-template-columns:repeat(2,1fr); }
+    .addons-grid { grid-template-columns:repeat(2,1fr); }
+    .entry-grid { grid-template-columns:repeat(2,1fr); }
+    .why-grid { grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+    .contact-btns { flex-direction:column; align-items:center; }
+    .whatsapp-btn, .call-btn { width:100%; justify-content:center; max-width:280px; }
+    .includes-grid { grid-template-columns:1fr; }
+  }
+
+  @media (max-width:380px) {
+    .themes-grid { grid-template-columns:repeat(2,1fr); }
+    .addons-grid { grid-template-columns:repeat(2,1fr); }
+    .why-grid { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🎉</div>
+    <div class="nav-logo-text">Aura Square<br><span>Events</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#package">Package</a></li>
+    <li><a href="#themes">Themes</a></li>
+    <li><a href="#addons">Add-ons</a></li>
+    <li><a href="#contact" class="nav-book">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#package" onclick="closeMenu()">Package</a>
+  <a href="#themes" onclick="closeMenu()">Themes</a>
+  <a href="#addons" onclick="closeMenu()">Add-ons</a>
+  <a href="#contact" class="mm-book" onclick="closeMenu()">Book Now 🎈</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- floating balloons -->
+  <div class="balloon" style="left:5%;top:20%;--dur:7s;--delay:0s">🎈</div>
+  <div class="balloon" style="left:90%;top:30%;--dur:9s;--delay:1s">🎊</div>
+  <div class="balloon" style="left:8%;top:70%;--dur:8s;--delay:2s">🎉</div>
+  <div class="balloon" style="left:85%;top:65%;--dur:6s;--delay:0.5s">🎈</div>
+  <div class="balloon" style="left:50%;top:8%;--dur:10s;--delay:1.5s">⭐</div>
+
+  <div style="position:relative;z-index:2;max-width:750px;width:100%">
+    <div class="hero-eyebrow">✨ Kids Birthday Specialists</div>
+    <h1 class="hero-title">Make Your Child's<br>Birthday <span class="hl">Magical!</span></h1>
+    <p class="hero-sub">Premium decorations, creative themes & unforgettable experiences — crafted with love for your little one</p>
+    <div class="hero-price-tag">🎂 Complete Package @ Just ₹16,999</div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-yellow">🎈 Book Your Date</a>
+      <a href="#package" class="btn-outline-w">See What's Included</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stat-item reveal"><span class="stat-num">20+</span><span class="stat-lbl">Themes Available</span></div>
+  <div class="stat-item reveal"><span class="stat-num">17</span><span class="stat-lbl">Items Included</span></div>
+  <div class="stat-item reveal"><span class="stat-num">24+</span><span class="stat-lbl">Add-on Options</span></div>
+  <div class="stat-item reveal"><span class="stat-num">🏆</span><span class="stat-lbl">Premium Quality</span></div>
+</div>
+
+<!-- PACKAGE -->
+<section class="package-section" id="package">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Complete Birthday Package</span>
+    <h2 class="section-title">Get Premium Decoration<br><span class="hl">@ Just ₹16,999</span></h2>
+    <p class="section-sub">17 items included — everything you need for the perfect first birthday celebration</p>
+  </div>
+  <div class="package-card reveal">
+    <div class="pkg-header">
+      <div class="pkg-badge">🎊 Most Popular Package</div>
+      <div class="pkg-title">Complete Birthday Decoration</div>
+      <div class="pkg-price">₹16,999</div>
+      <div class="pkg-price-note">All-inclusive · No hidden charges</div>
+    </div>
+    <div class="pkg-includes">
+      <div class="pkg-includes-title">✨ Everything Included:</div>
+      <div class="includes-grid">
+        <div class="include-item"><div class="dot"></div>Backdrop Decor</div>
+        <div class="include-item"><div class="dot"></div>Entrance Decor</div>
+        <div class="include-item"><div class="dot"></div>Cake Table Setup</div>
+        <div class="include-item"><div class="dot"></div>LED Bulb Lighting</div>
+        <div class="include-item"><div class="dot"></div>Big Balloon Setup</div>
+        <div class="include-item"><div class="dot"></div>Stage Carpet</div>
+        <div class="include-item"><div class="dot"></div>Hall Balloon Bunches</div>
+        <div class="include-item"><div class="dot"></div>Cupcake Stand</div>
+        <div class="include-item"><div class="dot"></div>Cupcake Wheel</div>
+        <div class="include-item"><div class="dot"></div>1" LED Number</div>
+        <div class="include-item"><div class="dot"></div>HBD Neon Light</div>
+        <div class="include-item"><div class="dot"></div>Theme Cutouts</div>
+        <div class="include-item"><div class="dot"></div>20 Hats & 20 Masks</div>
+        <div class="include-item"><div class="dot"></div>Welcome Name Board</div>
+        <div class="include-item"><div class="dot"></div>Floating Balloon</div>
+        <div class="include-item"><div class="dot"></div>1 to 12 Months Photos</div>
+        <div class="include-item"><div class="dot"></div>Theme Setup Complete</div>
+      </div>
+    </div>
+    <div class="pkg-cta">
+      <a href="https://wa.me/919444848616?text=Hi!%20I%20want%20to%20book%20the%20Birthday%20Package%20for%20%E2%82%B916%2C999" class="btn-yellow" target="_blank">
+        🎉 Book This Package Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section class="themes-section" id="themes">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Choose Your Theme</span>
+    <h2 class="section-title">20+ <span class="hl">Creative Themes</span></h2>
+    <p class="section-sub">Every theme custom-designed with professional props, cutouts & decorations</p>
+  </div>
+  <div class="themes-grid">
+    <div class="theme-card reveal"><span class="theme-emoji">👸</span><div class="theme-name">Princess</div><div class="theme-tag">Most Loved</div></div>
+    <div class="theme-card reveal"><span class="theme-emoji">🦄</span><div class="theme-name">Unicorn</div><div class="theme-tag">Magical</div></div>
+    <div class="theme-card reveal"><span class="theme-emoji">🦋</span><div class="theme-name">Butterfly</div><div class="theme-tag">Colorful</div></div>
+    <div class="theme-card reveal"><span class="theme-emoji">🦁</span><div class="theme-name">Jungle</div><div class="theme-tag">Adventure</div></div>
+    <div class="theme-card reveal"><span class="theme-emoji">🚀</span><div class="theme-name">Space</div><div class="theme-tag">Out of World</div></div>
+    <div class="theme-card reveal"><span class="theme-emoji">👶</span><div class="theme-name">Boss Baby</div><div class="theme-tag">Trending</div></div>
+  </div>
+</section>
+
+<!-- ENTRY ADD-ONS -->
+<section class="entry-section">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Grand Entry Options</span>
+    <h2 class="section-title">Make The Entry <span class="hl">Unforgettable!</span></h2>
+  </div>
+  <div class="entry-grid reveal">
+    <div class="entry-card">
+      <span class="e-icon">✨</span>
+      <div class="e-name">Cold Pyro Effects</div>
+      <div class="e-desc">Sparkle showers for a dramatic entry</div>
+    </div>
+    <div class="entry-card">
+      <span class="e-icon">🌫️</span>
+      <div class="e-name">Fog Entry</div>
+      <div class="e-desc">Walk on clouds with fog machines</div>
+    </div>
+    <div class="entry-card">
+      <span class="e-icon">🎌</span>
+      <div class="e-name">Red Carpet Entry</div>
+      <div class="e-desc">VIP-style red carpet welcome</div>
+    </div>
+    <div class="entry-card">
+      <span class="e-icon">🚗</span>
+      <div class="e-name">Special Car Entry</div>
+      <div class="e-desc">Ride in style on a toy car</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADD-ONS -->
+<section class="addons-section" id="addons">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Customize Your Event</span>
+    <h2 class="section-title">20+ <span class="hl">Fun Add-ons</span></h2>
+    <p class="section-sub">Pick what you love — every add-on makes the party more memorable</p>
+  </div>
+  <div class="addons-grid">
+    <div class="addon-card reveal"><span class="addon-emoji">🤹</span><div class="addon-name">Mascot Characters</div></div>
+    <div class="addon-card reveal"><span class="addon-emoji">🎩</span><div class="addon-name">Magician Show</div></div>
+    <div class="addon-card reveal"><span class="addon-emoji">🥽</span><div class="addon-name">VR Games</div></div>
+    <div class="addon-card reveal"><span class="addon-emoji">🎈</span><div class="addon-name">Balloon Sculpting</div></div>
+    <div class="addon-card reveal"><span class="addon-emoji">📸</span><div class="addon-name">360 Videobooth</div></div>
+    <div class="addon-card reveal"><span class="addon-emoji">🍿</span><div class="addon-name">Popcorn Stall</div></div>
+    <div class="addon-card reveal"><span class="addon-emoji">🍭</span><div class="addon-name">Cotton Candy</div></div>
+    <div class="addon-card reveal"><span class="addon-emoji">🏰</span><div class="addon-name">Castle & Trampoline</div></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Why Parents Choose Us</span>
+    <h2 class="section-title">The <span class="hl">Aura Square</span> Difference</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-icon">🏆</div>
+      <div class="why-title">Premium Quality</div>
+      <div class="why-text">Top-quality props, decor & setups — no compromise on materials</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-icon">🎨</div>
+      <div class="why-title">Custom Themes</div>
+      <div class="why-text">Every decoration custom-designed for your child's dream theme</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-icon">⏰</div>
+      <div class="why-title">On-Time Setup</div>
+      <div class="why-text">Professional team arrives early — zero last-minute stress for parents</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-icon">💰</div>
+      <div class="why-title">All-Inclusive Price</div>
+      <div class="why-text">₹16,999 covers everything — no surprise charges or hidden fees</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">Book Your Date</span>
+    <h2 class="section-title">Let's Plan Your <span class="hl">Child's Dream Party!</span></h2>
+  </div>
+  <div class="contact-card reveal">
+    <div class="contact-name">Aura Square Events</div>
+    <p class="contact-tagline">Kids Birthday Specialists · Premium Decorations & Creative Themes<br>Limited dates available — book early!</p>
+    <a href="tel:9444848616" class="contact-number">94448 48616</a>
+    <span class="contact-sub">Call or WhatsApp Anytime</span>
+    <div class="contact-btns">
+      <a href="https://wa.me/919444848616?text=Hi!%20I%20want%20to%20book%20a%20birthday%20decoration%20for%20my%20child%20%F0%9F%8E%82" class="whatsapp-btn" target="_blank">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        WhatsApp Now
+      </a>
+      <a href="tel:9444848616" class="call-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.43 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.6a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call Now
+      </a>
+    </div>
+    <div class="urgency-note">⚠️ <span>Limited dates available</span> — Book early to avoid disappointment</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Aura Square Events</span> · Kids Birthday Specialists · 94448 48616</p>
+  <p style="margin-top:0.3rem;">Crafted with <span>🎉</span> for unforgettable celebrations</p>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+    document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMenu() {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 60);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
